@@ -84,6 +84,41 @@
     .gold { color: var(--gold); }
     .white { color: #fff; }
 
+    /* FREE MONTH BANNER */
+    .free-month-banner {
+      margin-top: 1.2rem;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+      border: 1px solid rgba(212,175,55,0.4);
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(212,175,55,0.15), inset 0 0 20px rgba(212,175,55,0.03);
+      position: relative;
+      overflow: hidden;
+    }
+    .free-month-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 10px rgba(212,175,55,0.6);
+    }
+    .free-month-banner .badge-icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .free-month-banner .badge-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: var(--neon-gold);
+      margin-bottom: 0.3rem;
+    }
+    .free-month-banner .badge-desc {
+      font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+      color: rgba(255,255,255,0.65);
+      line-height: 1.5;
+    }
+
     /* COVER */
     .cover-content { text-align: center; position: relative; }
     .vca-logo-text { font-weight: 800; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); text-shadow: var(--neon-gold); margin-bottom: 1.5rem; font-size: clamp(0.65rem, 2vw, 0.85rem); }
@@ -157,6 +192,23 @@
     .price-checks { list-style: none; text-align: left; max-width: 320px; margin: 0 auto; }
     .price-checks li { padding: 0.35rem 0; font-size: 0.75rem; color: rgba(255,255,255,0.65); display: flex; align-items: center; gap: 0.4rem; }
     .price-checks li .check { color: var(--gold); font-size: 0.65rem; }
+
+    .after-test-note {
+      margin-top: 1rem;
+      padding: 0.8rem 1.2rem;
+      background: rgba(212,175,55,0.06);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .after-test-note p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    .after-test-note strong { color: var(--gold); }
 
     /* NAVIGATION */
     .nav-bar {
@@ -235,7 +287,14 @@
     /* ANIMATIONS */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     .slide.active .au { animation: fadeUp 0.5s ease forwards; }
-    .au:nth-child(1) { animation-delay: 0.08s; } .au:nth-child(2) { animation-delay: 0.15s; } .au:nth-child(3) { animation-delay: 0.22s; } .au:nth-child(4) { animation-delay: 0.3s; } .au:nth-child(5) { animation-delay: 0.38s; } .au:nth-child(6) { animation-delay: 0.45s; } .au:nth-child(7) { animation-delay: 0.52s; }
+    .au:nth-child(1) { animation-delay: 0.08s; } .au:nth-child(2) { animation-delay: 0.15s; } .au:nth-child(3) { animation-delay: 0.22s; } .au:nth-child(4) { animation-delay: 0.3s; } .au:nth-child(5) { animation-delay: 0.38s; } .au:nth-child(6) { animation-delay: 0.45s; } .au:nth-child(7) { animation-delay: 0.52s; } .au:nth-child(8) { animation-delay: 0.58s; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.15), inset 0 0 20px rgba(212,175,55,0.03); }
+      50% { box-shadow: 0 0 30px rgba(212,175,55,0.3), inset 0 0 30px rgba(212,175,55,0.06); }
+    }
+
+    .free-month-banner { animation: pulseGlow 3s ease-in-out infinite; }
 
     /* MOBILE RESPONSIVE */
     @media (max-width: 600px) {
@@ -269,9 +328,12 @@
       .cover-client-sub { font-size: 0.8rem; letter-spacing: 2px; }
       .cover-title { font-size: 1rem; }
       .gold-line-center { width: 30px; margin: 0.8rem auto; }
+      .free-month-banner { padding: 0.8rem 1rem; }
+      .free-month-banner .badge-icon { font-size: 1.2rem; }
+      .free-month-banner .badge-title { font-size: 1.1rem; }
+      .free-month-banner .badge-desc { font-size: 0.75rem; }
     }
 
-    /* Small phones */
     @media (max-width: 380px) {
       .section-title { font-size: 1.2rem; }
       .stat-number { font-size: 1.6rem; }
@@ -280,7 +342,6 @@
       .nav-btn { width: 34px; height: 34px; }
     }
 
-    /* Landscape phones */
     @media (max-height: 500px) and (orientation: landscape) {
       .slide { padding: 0.8rem; }
       .section-title { font-size: 1.2rem; margin-bottom: 0.8rem; }
@@ -296,7 +357,6 @@
       .nav-bar { bottom: 0.5rem; }
     }
 
-    /* iPad / tablet */
     @media (min-width: 601px) and (max-width: 1024px) {
       .slide { padding: 1.5rem; }
       .stats-row { gap: 1rem; }
@@ -407,7 +467,7 @@
           <div class="au">
             <ul style="list-style:none;padding:0;">
               <li style="padding:0.6rem 0;font-size:0.85rem;color:rgba(255,255,255,0.7);display:flex;align-items:flex-start;gap:0.6rem;"><span style="color:var(--gold);">✦</span>Conversa, qualifica e agenda visita no calendário</li>
-              <li style="padding:0.6rem 0;font-size:0.85rem;color:rgba(255,255,255,0.7);display:flex;align-items:flex-start;gap:0.6rem;"><span style="color:var(--gold);"></span>Entende áudios, textos e imagens</li>
+              <li style="padding:0.6rem 0;font-size:0.85rem;color:rgba(255,255,255,0.7);display:flex;align-items:flex-start;gap:0.6rem;"><span style="color:var(--gold);">✦</span>Entende áudios, textos e imagens</li>
               <li style="padding:0.6rem 0;font-size:0.85rem;color:rgba(255,255,255,0.7);display:flex;align-items:flex-start;gap:0.6rem;"><span style="color:var(--gold);">✦</span>Funciona 24h/dia, 7 dias/semana</li>
               <li style="padding:0.6rem 0;font-size:0.85rem;color:rgba(255,255,255,0.7);display:flex;align-items:flex-start;gap:0.6rem;"><span style="color:var(--gold);">✦</span>Substitui a secretaria no atendimento</li>
             </ul>
@@ -455,7 +515,7 @@
       </div>
     </div>
 
-    <!-- SLIDE 7: PROBLEMA VS SOLUÇÃO -->
+    <!-- SLIDE 7: PROBLEMA VS SOLUÇÃO + MÊS GRÁTIS -->
     <div class="slide" data-index="6" style="background:radial-gradient(ellipse at 70% 50%,rgba(212,175,55,0.05) 0%,transparent 50%),#000;">
       <div class="grid-bg"></div>
       <div class="slide-content">
@@ -483,6 +543,12 @@
             </ul>
           </div>
         </div>
+        <!-- MÊS GRÁTIS -->
+        <div class="free-month-banner au">
+          <div class="badge-icon">🎁</div>
+          <div class="badge-title">Primeiro Mês Gratuito</div>
+          <div class="badge-desc">Período de avaliação para você conhecer nosso trabalho, ver os resultados na prática e decidir sem compromisso. <strong style="color:var(--gold);">Zero risco.</strong></div>
+        </div>
       </div>
     </div>
 
@@ -491,7 +557,7 @@
       <div class="grid-bg"></div>
       <div class="slide-content price-center">
         <div class="section-label au" style="justify-content:center;">07 — Investimento</div>
-        <h2 class="section-title au" style="text-align:center;"><span class="gold">Tudo isso por apenas</span></h2>
+        <h2 class="section-title au" style="text-align:center;"><span class="gold">Após o período de teste,<br>tudo isso por apenas</span></h2>
         <div class="price-big-wrapper au">
           <div class="price-label">Pacote Mensal Completo</div>
           <div class="price-title">VCA Company para Decorplan</div>
@@ -500,12 +566,15 @@
           <ul class="price-checks">
             <li><span class="check">✦</span>4 a 5 vídeos (até 45s + drone)</li>
             <li><span class="check">✦</span>10 a 12 fotos de alta qualidade</li>
-            <li><span class="check"></span>Site premium com SEO local</li>
+            <li><span class="check">✦</span>Site premium com SEO local</li>
             <li><span class="check">✦</span>Gestão de tráfego Meta + Google</li>
             <li><span class="check">✦</span>3 Posts + anúncios prontos</li>
-            <li><span class="check">✦</span>IA atendente 24/7 WhatsApp</li>
+            <li><span class="check"></span>IA atendente 24/7 WhatsApp</li>
             <li><span class="check">✦</span>Dashboards tráfego + IA</li>
           </ul>
+        </div>
+        <div class="after-test-note au">
+          <p>Após o <strong>primeiro mês de teste e aproximação</strong>, oferecemos <strong>todos os nossos serviços</strong> por esse valor. sem surpresas — apenas resultados.</p>
         </div>
         <div class="au" style="display:flex;justify-content:center;gap:1.5rem;margin-top:1.2rem;">
           <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);">R$ 0</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.4);">Encargos</div></div>
@@ -581,7 +650,6 @@
       curEl.textContent = String(current + 1).padStart(2, '0');
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === total - 1;
-      // Scroll to top of active slide
       slides[current].scrollTop = 0;
     }
 
@@ -594,7 +662,6 @@
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(current - 1); }
     });
 
-    // Touch/swipe handling
     let sx = 0, sy = 0, sTime = 0;
     document.addEventListener('touchstart', e => {
       sx = e.changedTouches[0].screenX;
@@ -606,8 +673,6 @@
       const dx = sx - e.changedTouches[0].screenX;
       const dy = sy - e.changedTouches[0].screenY;
       const dt = Date.now() - sTime;
-
-      // Only trigger if swipe is fast enough and horizontal is dominant
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40 && dt < 500) {
         e.preventDefault();
         if (dx > 0) go(current + 1);
@@ -617,7 +682,6 @@
 
     document.getElementById('totSlides').textContent = String(total).padStart(2, '0');
 
-    // Particles
     const pc = document.getElementById('particles');
     for (let i = 0; i < 20; i++) {
       const p = document.createElement('div');
@@ -630,16 +694,12 @@
       pc.appendChild(p);
     }
 
-    // Prevent double-tap zoom on iOS
     document.addEventListener('touchend', function(e) {
       const now = Date.now();
-      if (now - (this.lastTouchEnd || 0) < 300) {
-        e.preventDefault();
-      }
+      if (now - (this.lastTouchEnd || 0) < 300) e.preventDefault();
       this.lastTouchEnd = now;
     }, { passive: false });
 
-    // Prevent pinch zoom
     document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
     document.addEventListener('gesturechange', function(e) { e.preventDefault(); });
     document.addEventListener('gestureend', function(e) { e.preventDefault(); });
