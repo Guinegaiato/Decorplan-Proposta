@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposta Premium - Decorplan | VCA Company</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --gold: #D4AF37;
+      --neon-gold: 0 0 8px rgba(212,175,55,0.5), 0 0 16px rgba(212,175,55,0.3), 0 0 30px rgba(212,175,55,0.15);
+      --neon-gold-strong: 0 0 4px rgba(212,175,55,0.8), 0 0 10px rgba(212,175,55,0.6), 0 0 20px rgba(212,175,55,0.4), 0 0 40px rgba(212,175,55,0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .presentation { position: relative; width: 100%; height: 100vh; }
+
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 2rem; z-index: 1;
+    }
+
+    .slide.active { opacity: 1; visibility: visible; z-index: 2; }
+
+    .slide-content {
+      max-width: 1100px; width: 100%;
+      opacity: 0; transform: translateY(30px) scale(0.98);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+    }
+
+    .slide.active .slide-content { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* UTILS */
+    .neon-box { background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.25); box-shadow: var(--neon-gold), inset 0 0 15px rgba(212,175,55,0.02); }
+    .neon-box-white { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 0 15px rgba(255,255,255,0.05), inset 0 0 15px rgba(255,255,255,0.01); }
+    .gold-line-center { width: 50px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 1.2rem auto; box-shadow: var(--neon-gold); }
+    .section-label { font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; font-weight: 700; display: flex; align-items: center; gap: 0.8rem; }
+    .section-label::before { content: ''; width: 18px; height: 1px; background: var(--gold); box-shadow: 0 0 6px rgba(212,175,55,0.6); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; }
+    .gold { color: var(--gold); }
+    .white { color: #fff; }
+
+    /* COVER */
+    .cover-content { text-align: center; position: relative; }
+    .vca-logo-text { font-weight: 800; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); text-shadow: var(--neon-gold); margin-bottom: 2rem; font-size: clamp(0.7rem, 1vw, 0.85rem); }
+    .cover-client-label { font-size: 0.8rem; color: rgba(255,255,255,0.3); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .cover-client-name { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 800; color: #fff; margin-bottom: 0.3rem; }
+    .cover-client-sub { font-size: clamp(0.9rem, 1.5vw, 1.2rem); color: var(--gold); letter-spacing: 3px; font-weight: 500; margin-bottom: 2.5rem; }
+    .cover-title { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 400; color: rgba(255,255,255,0.7); line-height: 1.5; max-width: 600px; margin: 0 auto; }
+
+    /* CARDS */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+    .stat-card { background: rgba(212,175,55,0.02); border: 1px solid rgba(212,175,55,0.15); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; transition: all 0.4s ease; }
+    .stat-card:hover { border-color: rgba(212,175,55,0.4); box-shadow: var(--neon-gold); transform: translateY(-5px); }
+    .stat-number { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--gold); text-shadow: var(--neon-gold); line-height: 1; margin-bottom: 0.5rem; }
+    .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+    .highlight-quote { margin-top: 1.5rem; padding: 1rem 1.5rem; border-left: 2px solid var(--gold); box-shadow: 0 0 8px rgba(212,175,55,0.2), inset 3px 0 0 rgba(212,175,55,0.3); background: rgba(212,175,55,0.03); border-radius: 0 10px 10px 0; }
+    .highlight-quote p { font-style: italic; color: rgba(212,175,55,0.85); font-size: 1rem; }
+
+    .comparison-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    .comparison-box { padding: 2rem; border-radius: 16px; }
+    .comparison-box.bad { background: rgba(255,50,50,0.03); border: 1px solid rgba(255,50,50,0.15); }
+    .comparison-box.good { background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.25); box-shadow: var(--neon-gold), inset 0 0 15px rgba(212,175,55,0.02); }
+    .comparison-box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .comparison-list { list-style: none; }
+    .comparison-list li { padding: 0.4rem 0; font-size: 0.8rem; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 0.5rem; }
+    .comparison-list li .icon { font-size: 0.7rem; flex-shrink: 0; }
+
+    .service-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; transition: all 0.3s ease; display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+    .service-card:hover { border-color: rgba(212,175,55,0.3); box-shadow: var(--neon-gold); transform: translateY(-3px); }
+    .service-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .service-info h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; color: #fff; }
+    .service-info p { font-size: 0.75rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+    /* MOCKS */
+    .mock-browser { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+    .mock-topbar { display: flex; align-items: center; gap: 5px; padding: 10px 12px; background: rgba(255,255,255,0.03); }
+    .mock-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .mock-dot.r { background: #ff5f57; } .mock-dot.y { background: #ffbd2e; } .mock-dot.g { background: #28ca42; }
+    .mock-url { flex: 1; height: 18px; background: rgba(255,255,255,0.05); border-radius: 4px; margin-left: 6px; }
+    .mock-body { padding: 1.2rem; }
+    .mock-hero-bar { height: 50px; background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.05)); border-radius: 6px; margin-bottom: 0.8rem; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: rgba(212,175,55,0.6); letter-spacing: 2px; }
+    .mock-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .mock-tile { height: 40px; background: rgba(255,255,255,0.03); border-radius: 6px; border: 1px solid rgba(255,255,255,0.05); }
+
+    .chat-mock { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+    .chat-msg { padding: 0.5rem 0.8rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.7rem; max-width: 80%; }
+    .chat-msg.ai { background: rgba(212,175,55,0.1); color: rgba(255,255,255,0.7); border-left: 2px solid var(--gold); }
+    .chat-msg.client { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); margin-left: auto; }
+
+    .dashboard-mock { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem; margin-top: 1rem; }
+    .dash-top { display: flex; align-items: center; gap: 5px; margin-bottom: 1rem; }
+    .dash-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .dash-dot.r { background: #ff5f57; } .dash-dot.y { background: #ffbd2e; } .dash-dot.g { background: #28ca42; }
+    .dash-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .dash-item { padding: 0.8rem; background: rgba(212,175,55,0.03); border-radius: 8px; text-align: center; }
+    .dash-num { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+    .dash-label { font-size: 0.6rem; color: rgba(255,255,255,0.4); margin-top: 0.3rem; }
+
+    /* PRICE */
+    .price-center { max-width: 550px; margin: 0 auto; text-align: center; }
+    .price-big-wrapper { background: rgba(212,175,55,0.02); border: 1px solid rgba(212,175,55,0.25); border-radius: 24px; padding: 3rem 2.5rem; margin: 2rem 0; position: relative; overflow: hidden; box-shadow: var(--neon-gold), inset 0 0 30px rgba(212,175,55,0.02); }
+    .price-big-wrapper::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); box-shadow: 0 0 10px rgba(212,175,55,0.5); }
+    .price-label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.3rem; }
+    .price-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; }
+    .price-value { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; color: var(--gold); text-shadow: var(--neon-gold-strong); line-height: 1; margin-bottom: 0.3rem; }
+    .price-sub { font-size: 0.85rem; color: rgba(255,255,255,0.35); margin-bottom: 1.5rem; }
+    .price-checks { list-style: none; text-align: left; max-width: 350px; margin: 0 auto; }
+    .price-checks li { padding: 0.4rem 0; font-size: 0.8rem; color: rgba(255,255,255,0.65); display: flex; align-items: center; gap: 0.5rem; }
+    .price-checks li .check { color: var(--gold); font-size: 0.7rem; }
+
+    /* NAVIGATION - FIXED & VISIBLE */
+    .nav-bar {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      z-index: 100;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(20px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid rgba(212,175,55,0.3);
+      box-shadow: 0 0 20px rgba(0,0,0,0.5), 0 0 8px rgba(212,175,55,0.1);
+    }
+
+    .nav-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(212,175,55,0.4);
+      background: rgba(212,175,55,0.1);
+      color: var(--gold);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      background: rgba(212,175,55,0.25);
+      border-color: var(--gold);
+      box-shadow: var(--neon-gold);
+      transform: scale(1.1);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.15;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .nav-btn:disabled:hover {
+      background: rgba(212,175,55,0.1);
+      border-color: rgba(212,175,55,0.4);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .dots { display: flex; gap: 0.5rem; align-items: center; }
+
+    .dot-item {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .dot-item:hover:not(.active) { background: rgba(255,255,255,0.5); }
+
+    .dot-item.active {
+      background: var(--gold);
+      width: 24px;
+      border-radius: 4px;
+      box-shadow: 0 0 8px rgba(212,175,55,0.6);
+    }
+
+    .slide-counter { position: fixed; top: 1.5rem; right: 2rem; font-size: 0.8rem; color: rgba(255,255,255,0.25); z-index: 100; }
+    .slide-counter .cur { color: var(--gold); font-weight: 700; font-size: 1rem; }
+
+    .hint { position: fixed; bottom: 6.5rem; right: 2rem; font-size: 0.65rem; color: rgba(255,255,255,0.15); z-index: 100; }
+
+    /* BG & PARTICLES */
+    .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(212,175,55,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+    .particle { position: absolute; width: 2px; height: 2px; background: var(--gold); border-radius: 50%; pointer-events: none; animation: particleDrift linear infinite; }
+    @keyframes particleDrift { 0% { opacity: 0; transform: translateY(0) translateX(0); } 20% { opacity: 0.6; } 80% { opacity: 0.3; } 100% { opacity: 0; transform: translateY(-200px) translateX(30px); } }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    .slide.active .au { animation: fadeUp 0.6s ease forwards; }
+    .au:nth-child(1) { animation-delay: 0.1s; } .au:nth-child(2) { animation-delay: 0.18s; } .au:nth-child(3) { animation-delay: 0.26s; } .au:nth-child(4) { animation-delay: 0.34s; } .au:nth-child(5) { animation-delay: 0.42s; } .au:nth-child(6) { animation-delay: 0.5s; } .au:nth-child(7) { animation-delay: 0.58s; }
+
+    @media (max-width: 768px) {
+      .slide { padding: 1.5rem; }
+      .stats-row, .comparison-row { grid-template-columns: 1fr; }
+      .mock-browser { display: none; }
+      .nav-bar { padding: 0.6rem 1rem; gap: 1rem; }
+      .nav-btn { width: 42px; height: 42px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+    <div id="particles" style="position:fixed;inset:0;pointer-events:none;z-index:0;"></div>
+    <div class="slide-counter"><span class="cur" id="curSlide">01</span> / <span id="totSlides">09</span></div>
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide active" data-index="0" style="background:radial-gradient(ellipse at 50% 40%,rgba(212,175,55,0.08) 0%,transparent 60%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content cover-content">
+        <div class="vca-logo-text au">VCA COMPANY</div>
+        <div class="gold-line-center au"></div>
+        <p class="cover-client-label au">Apresentado para</p>
+        <h1 class="cover-client-name au">Decorplan</h1>
+        <p class="cover-client-sub au">Planejados & Interiores</p>
+        <div class="gold-line-center au"></div>
+        <h2 class="cover-title au">Estruturação Digital Completa<br>para sua empresa</h2>
+        <p class="au" style="color:rgba(255,255,255,0.4);font-size:0.85rem;margin-top:1rem;">Site • Tráfego • Vídeos • Fotos • IA • Dashboard</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: IMPORTÂNCIA DO SITE -->
+    <div class="slide" data-index="1" style="background:radial-gradient(ellipse at 30% 50%,rgba(212,175,55,0.05) 0%,transparent 50%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-label au">01 — O Alicerce Digital</div>
+        <h2 class="section-title au"><span class="gold">A importância de um site</span><br><span class="white">profissional e moderno</span></h2>
+        <p class="au" style="color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.8;max-width:750px;margin-bottom:1.5rem;">
+          O site é a sua vitrine digital 24h. É onde o cliente forma a primeira impressão, valida sua autoridade e decide entrar em contato. Sem ele, você perde credibilidade e oportunidades todos os dias.
+        </p>
+        <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:2rem;align-items:center;">
+          <div>
+            <div class="au" style="margin-bottom:0.8rem;"><span style="color:var(--gold);margin-right:0.5rem;">✦</span>Transmite profissionalismo e confiança imediata</div>
+            <div class="au" style="margin-bottom:0.8rem;"><span style="color:var(--gold);margin-right:0.5rem;">✦</span>Apresenta portfólio, serviços e diferenciais de forma estratégica</div>
+            <div class="au" style="margin-bottom:0.8rem;"><span style="color:var(--gold);margin-right:0.5rem;">✦</span>Captura leads automaticamente com formulários e WhatsApp</div>
+            <div class="au"><span style="color:var(--gold);margin-right:0.5rem;">✦</span>Melhora o posicionamento orgânico no Google (SEO Local)</div>
+          </div>
+          <div class="mock-browser au">
+            <div class="mock-topbar"><div class="mock-dot r"></div><div class="mock-dot y"></div><div class="mock-dot g"></div><div class="mock-url"></div></div>
+            <div class="mock-body">
+              <div class="mock-hero-bar">DECORPLAN | PLANEJADOS</div>
+              <div class="mock-grid-2"><div class="mock-tile"></div><div class="mock-tile"></div><div class="mock-tile"></div><div class="mock-tile"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-quote au" style="margin-top:1.5rem;"><p>"Um site bem feito não é custo. É investimento direto em credibilidade e captação."</p></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: SITE + TRÁFEGO JUNTOS -->
+    <div class="slide" data-index="2" style="background:radial-gradient(ellipse at 70% 40%,rgba(212,175,55,0.06) 0%,transparent 50%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-label au">02 — A Dupla Indissociável</div>
+        <h2 class="section-title au"><span class="white">Site sem tráfego é</span><br><span class="gold">uma loja sem clientes</span></h2>
+        <p class="au" style="color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.8;max-width:800px;margin-bottom:1.5rem;">
+          Um site incrível sozinho não gera vendas se ninguém o visita. Já o tráfego pago sem um site otimizado joga dinheiro fora. <strong>Um não funciona direito sem o outro.</strong>
+        </p>
+        <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:center;margin-bottom:1.5rem;">
+          <div class="stat-card au"><div class="stat-number" style="font-size:2rem;">🌐</div><div class="stat-label">Site Premium</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:0.5rem;">Converte visitantes em leads</div></div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);text-shadow:var(--neon-gold);">+</div>
+          <div class="stat-card au"><div class="stat-number" style="font-size:2rem;">📢</div><div class="stat-label">Tráfego Pago</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:0.5rem;">Traz público qualificado</div></div>
+        </div>
+        <div class="au" style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;">
+          <div style="padding:0.8rem 1.2rem;background:rgba(212,175,55,0.05);border-radius:10px;border:1px solid rgba(212,175,55,0.2);font-size:0.85rem;color:rgba(255,255,255,0.7);">🎯 Público qualificado</div>
+          <div style="padding:0.8rem 1.2rem;background:rgba(212,175,55,0.05);border-radius:10px;border:1px solid rgba(212,175,55,0.2);font-size:0.85rem;color:rgba(255,255,255,0.7);">📊 Cada centavo rastreado</div>
+          <div style="padding:0.8rem 1.2rem;background:rgba(212,175,55,0.05);border-radius:10px;border:1px solid rgba(212,175,55,0.2);font-size:0.85rem;color:rgba(255,255,255,0.7);">🚀 Máquina de vendas ativa</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: CONTEÚDO VISUAL -->
+    <div class="slide" data-index="3" style="background:radial-gradient(ellipse at 50% 60%,rgba(212,175,55,0.05) 0%,transparent 50%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-label au">03 — Conteúdo que Vende</div>
+        <h2 class="section-title au"><span class="gold">Vídeos e fotos</span><br><span class="white">que fazem o comprador clicar</span></h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+          <div class="au">
+            <div class="service-card">
+              <div class="service-icon">🎬</div>
+              <div class="service-info"><h3>4 a 5 Vídeos Profissionais</h3><p>Tours rápidos, bastidores, lançamentos e depoimentos reais. Até 45s com drone incluso. Focados 100% em conversão.</p></div>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">📸</div>
+              <div class="service-info"><h3>10 a 12 Fotos de Alta Qualidade</h3><p>Fachadas, ambientes, detalhes que encantam. Qualidade profissional para site, redes e anúncios.</p></div>
+            </div>
+            <div class="service-card">
+              <div class="service-icon">📝</div>
+              <div class="service-info"><h3>3 Posts Estratégicos + Anúncios</h3><p>Conteúdo pronto para publicar + criativos editados pela nossa equipe.</p></div>
+            </div>
+          </div>
+          <div class="au" style="display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:2rem;text-align:center;">
+            <p style="color:rgba(255,255,255,0.6);font-size:1.1rem;line-height:1.7;">
+              <strong style="color:var(--gold);">Sem conteúdo visual profissional,<br>seu concorrente leva o clique.</strong><br><br>
+              Produzimos tudo: captação, edição, legendas e otimização.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: IA ATENDENTE -->
+    <div class="slide" data-index="4" style="background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,0.06) 0%,transparent 50%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-label au">04 — Inteligência Artificial</div>
+        <h2 class="section-title au"><span class="gold">Atendente IA 24/7</span><br><span class="white">no WhatsApp da Decorplan</span></h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch;">
+          <div class="au">
+            <ul style="list-style:none;padding:0;">
+              <li style="padding:0.7rem 0;font-size:0.9rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.8rem;"><span style="color:var(--gold);">✦</span>Conversa, qualifica e agenda visita direto no calendário</li>
+              <li style="padding:0.7rem 0;font-size:0.9rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.8rem;"><span style="color:var(--gold);">✦</span>Entende áudios, textos e imagens automaticamente</li>
+              <li style="padding:0.7rem 0;font-size:0.9rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.8rem;"><span style="color:var(--gold);">✦</span>Funciona 24h/dia, 7 dias/semana sem folga</li>
+              <li style="padding:0.7rem 0;font-size:0.9rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.8rem;"><span style="color:var(--gold);">✦</span>Substitui a secretaria no atendimento inicial</li>
+            </ul>
+          </div>
+          <div class="chat-mock au neon-box">
+            <div style="font-size:0.7rem;color:rgba(255,255,255,0.4);margin-bottom:0.8rem;text-align:center;">💬 Simulação do atendimento</div>
+            <div class="chat-msg client">Olá, gostaria de saber valores de cozinha planejada</div>
+            <div class="chat-msg ai">Olá! Na Decorplan temos projetos a partir de R$X. Posso agendar uma visita gratuita? Tenho disponibilidade amanhã às 14h.</div>
+            <div class="chat-msg client">Sim, perfeito!</div>
+            <div class="chat-msg ai">✅ Visita confirmada! Amanhã às 14h. Envio o endereço e lembrete no WhatsApp. Aguardamos você! 🏠</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: DASHBOARDS -->
+    <div class="slide" data-index="5" style="background:radial-gradient(ellipse at 30% 60%,rgba(212,175,55,0.05) 0%,transparent 50%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-label au">05 — Métricas & Controle</div>
+        <h2 class="section-title au"><span class="gold">Dashboards completos</span><br><span class="white">para você converter mais</span></h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem;">
+          <div class="dashboard-mock au neon-box-white">
+            <div class="dash-top"><div class="dash-dot r"></div><div class="dash-dot y"></div><div class="dash-dot g"></div></div>
+            <h4 style="font-size:0.8rem;margin-bottom:0.8rem;color:rgba(255,255,255,0.7);">📊 Tráfego Pago + Leads</h4>
+            <div class="dash-bar">
+              <div class="dash-item"><div class="dash-num">1.2K</div><div class="dash-label">Leads/mês</div></div>
+              <div class="dash-item"><div class="dash-num">R$8</div><div class="dash-label">Custo/Lead</div></div>
+              <div class="dash-item"><div class="dash-num">24</div><div class="dash-label">Visitas</div></div>
+              <div class="dash-item"><div class="dash-num">12</div><div class="dash-label">Vendas</div></div>
+            </div>
+          </div>
+          <div class="dashboard-mock au neon-box">
+            <div class="dash-top"><div class="dash-dot r"></div><div class="dash-dot y"></div><div class="dash-dot g"></div></div>
+            <h4 style="font-size:0.8rem;margin-bottom:0.8rem;color:var(--gold);">🤖 Interações com IA</h4>
+            <div class="dash-bar">
+              <div class="dash-item"><div class="dash-num">847</div><div class="dash-label">Conversas</div></div>
+              <div class="dash-item"><div class="dash-num">32%</div><div class="dash-label">Conversão</div></div>
+              <div class="dash-item"><div class="dash-num">156</div><div class="dash-label">Agendados</div></div>
+              <div class="dash-item"><div class="dash-num">24/7</div><div class="dash-label">Disponível</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-quote au" style="margin-top:1.5rem;"><p>"Sem dados, você decide no escuro. Com dashboards claros, cada ação vira estratégia."</p></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: PROBLEMA VS SOLUÇÃO -->
+    <div class="slide" data-index="6" style="background:radial-gradient(ellipse at 70% 50%,rgba(212,175,55,0.05) 0%,transparent 50%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-label au">06 — O Problema da Falta de Estrutura</div>
+        <h2 class="section-title au"><span class="gold">Sem isso, você trava.</span><br><span class="white">Com a VCA, você escala.</span></h2>
+        <div class="comparison-row">
+          <div class="comparison-box bad au">
+            <h3 style="color:#ff6b6b;">❌ Tentando fazer sozinho:</h3>
+            <ul class="comparison-list">
+              <li><span class="icon" style="color:#ff5f57;">✕</span> Custo alto com 4+ funcionários + encargos</li>
+              <li><span class="icon" style="color:#ff5f57;">✕</span> Processos trabalhistas, férias, 13º, INSS</li>
+              <li><span class="icon" style="color:#ff5f57;">✕</span> Dificuldade de gerir equipe e escalas 5x2</li>
+              <li><span class="icon" style="color:#ff5f57;">✕</span> Treinamento constante e alta rotatividade</li>
+              <li><span class="icon" style="color:#ff5f57;">✕</span> Resultados lentos e sem métricas claras</li>
+            </ul>
+          </div>
+          <div class="comparison-box good au">
+            <h3 style="color:var(--gold);">✅ Com a VCA Company:</h3>
+            <ul class="comparison-list">
+              <li><span class="icon" style="color:var(--gold);">✦</span> Zero encargos, zero CLT, zero dor de cabeça</li>
+              <li><span class="icon" style="color:var(--gold);">✦</span> Equipe especialista já pronta e alinhada</li>
+              <li><span class="icon" style="color:var(--gold);">✦</span> IA trabalha 24h sem folga, sem escala</li>
+              <li><span class="icon" style="color:var(--gold);">✦</span> 7 serviços premium pelo valor de 1 cargo</li>
+              <li><span class="icon" style="color:var(--gold);">✦</span> Foco total no seu core: vender e entregar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: INVESTIMENTO -->
+    <div class="slide" data-index="7" style="background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,0.08) 0%,transparent 50%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content price-center">
+        <div class="section-label au" style="justify-content:center;">07 — Investimento</div>
+        <h2 class="section-title au" style="text-align:center;"><span class="gold">Tudo isso por apenas</span></h2>
+        <div class="price-big-wrapper au">
+          <div class="price-label">Pacote Mensal Completo</div>
+          <div class="price-title">VCA Company para Decorplan</div>
+          <div class="price-value">R$ 2.000</div>
+          <div class="price-sub">por mês — sem surpresas</div>
+          <ul class="price-checks">
+            <li><span class="check">✦</span>4 a 5 vídeos profissionais (até 45s + drone)</li>
+            <li><span class="check">✦</span>10 a 12 fotos de alta qualidade</li>
+            <li><span class="check">✦</span>Site premium com SEO local</li>
+            <li><span class="check">✦</span>Gestão completa de tráfego Meta + Google</li>
+            <li><span class="check">✦</span>3 Posts + anúncios prontos</li>
+            <li><span class="check">✦</span>IA atendente 24/7 no WhatsApp</li>
+            <li><span class="check">✦</span>Dashboards de tráfego e interações IA</li>
+          </ul>
+        </div>
+        <div class="au" style="display:flex;justify-content:center;gap:2rem;margin-top:1.5rem;">
+          <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);">R$ 0</div><div style="font-size:0.7rem;color:rgba(255,255,255,0.4);">Encargos trabalhistas</div></div>
+          <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);">24/7</div><div style="font-size:0.7rem;color:rgba(255,255,255,0.4);">Atendimento IA</div></div>
+          <div style="text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);">7 em 1</div><div style="font-size:0.7rem;color:rgba(255,255,255,0.4);">Serviços inclusos</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: FINAL -->
+    <div class="slide" data-index="8" style="background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,0.1) 0%,transparent 55%),#000;">
+      <div class="grid-bg"></div>
+      <div class="slide-content" style="text-align:center;max-width:600px;margin:0 auto;">
+        <div class="vca-logo-text au">VCA COMPANY</div>
+        <div class="gold-line-center au"></div>
+        <h2 class="section-title au" style="text-align:center;font-size:clamp(1.5rem,3vw,2.5rem);">
+          <span class="gold">Vamos construir</span><br>
+          <span class="white">o futuro digital da Decorplan?</span>
+        </h2>
+        <p class="au" style="color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.8;margin-bottom:2rem;">
+          Sem riscos. Sem encargos trabalhistas. Sem preocupações.<br>
+          Apenas resultados reais para sua empresa.
+        </p>
+        <div class="au" style="background:rgba(212,175,55,0.03);border:1px solid rgba(212,175,55,0.25);border-radius:16px;padding:2rem;box-shadow:var(--neon-gold);">
+          <p style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem;">R$ 2.000/mês</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);">7 serviços completos • Sem CLT • Sem escala • Sem encargos</p>
+        </div>
+        <p class="au" style="font-style:italic;color:rgba(212,175,55,0.7);margin-top:2rem;font-size:0.9rem;">
+          "Parceria sólida. Seu crescimento é nosso crescimento."
+        </p>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-bar">
+      <button class="nav-btn" id="prevBtn" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="dots" id="dotsContainer">
+        <div class="dot-item active" data-i="0"></div>
+        <div class="dot-item" data-i="1"></div>
+        <div class="dot-item" data-i="2"></div>
+        <div class="dot-item" data-i="3"></div>
+        <div class="dot-item" data-i="4"></div>
+        <div class="dot-item" data-i="5"></div>
+        <div class="dot-item" data-i="6"></div>
+        <div class="dot-item" data-i="7"></div>
+        <div class="dot-item" data-i="8"></div>
+      </div>
+      <button class="nav-btn" id="nextBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="hint">← → ou swipe para navegar</div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dots = document.querySelectorAll('.dot-item');
+    const curEl = document.getElementById('curSlide');
+    let current = 0;
+    const total = slides.length;
+
+    function go(index) {
+      if (index < 0 || index >= total) return;
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+      curEl.textContent = String(current + 1).padStart(2, '0');
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+    }
+
+    prevBtn.addEventListener('click', () => go(current - 1));
+    nextBtn.addEventListener('click', () => go(current + 1));
+    dots.forEach(d => d.addEventListener('click', () => go(parseInt(d.dataset.i))));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(current - 1); }
+    });
+
+    let sx = 0;
+    document.addEventListener('touchstart', e => { sx = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', e => {
+      const d = sx - e.changedTouches[0].screenX;
+      if (Math.abs(d) > 40) go(d > 0 ? current + 1 : current - 1);
+    });
+
+    document.getElementById('totSlides').textContent = String(total).padStart(2, '0');
+
+    const pc = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = (30 + Math.random() * 70) + '%';
+      p.style.animationDuration = (4 + Math.random() * 6) + 's';
+      p.style.animationDelay = (Math.random() * 5) + 's';
+      p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+      pc.appendChild(p);
+    }
+  </script>
+</body>
+</html>
+
